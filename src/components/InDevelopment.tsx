@@ -9,10 +9,9 @@ const products = [
 
 export default function InDevelopment() {
   return (
-    <section id="in-development" aria-labelledby="in-development-heading" className="section-y border-t border-line">
+    <section id="in-development" aria-label="In development" className="section-y border-t border-line">
       <div className="section">
-        <h2 id="in-development-heading">In development</h2>
-        <ul className="mt-8 grid gap-6 md:grid-cols-3">
+        <ul className="grid gap-6 md:grid-cols-3">
           {products.map((p) => (
             <li key={p.name} className="card md:col-span-2">
               <p className="inline-block rounded bg-accent-tint px-2 py-0.5 text-sm font-medium text-accent-dark">

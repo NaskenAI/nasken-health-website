@@ -17,11 +17,7 @@ export default function Footer() {
         <div>
           <p className="font-semibold text-ink mb-3">Nasken Health</p>
           <p className="text-ink-muted max-w-prose mb-4">
-            Nasken Health is the healthcare practice of Nasken Inc., Boston. For work outside
-            healthcare, see{" "}
-            <a href={NASKEN_URL} {...external} className="link">
-              nasken.ai
-            </a>
+            Nasken Health is the healthcare practice of Nasken Inc., Boston.
           </p>
           <address className="not-italic text-ink-muted">
             {ADDRESS_LINES[0]}

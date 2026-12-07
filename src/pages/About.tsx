@@ -1,6 +1,6 @@
 import { UserRound } from "lucide-react";
 import Seo from "@/components/Seo";
-import { BOOKING_URL, FOUNDER_LINKEDIN_URL, NASKEN_URL, external } from "@/lib/links";
+import { BOOKING_URL, FOUNDER_LINKEDIN_URL, external } from "@/lib/links";
 
 export default function About() {
   return (
@@ -40,14 +40,6 @@ export default function About() {
                 <a href={FOUNDER_LINKEDIN_URL} {...external} className="link">
                   Sandesh GV on LinkedIn
                 </a>
-              </li>
-              <li>
-                <a href={NASKEN_URL} {...external} className="link">
-                  nasken.ai
-                </a>{" "}
-                <span className="text-ink-muted">
-                  — Sandesh's earlier work and Nasken's consultancy outside healthcare
-                </span>
               </li>
             </ul>
 

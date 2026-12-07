@@ -9,7 +9,7 @@ export default function Hero() {
         </h1>
         <p className="lead mt-5 text-lg sm:text-xl">
           Technical assessments, healthcare data and FHIR engineering, and clinical AI
-          evaluation, from Boston.
+          evaluation.
         </p>
         <div className="mt-8">
           <a href={BOOKING_URL} {...external} className="btn-primary">

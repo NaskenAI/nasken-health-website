@@ -33,7 +33,11 @@ export default function Hero() {
                   className="group flex items-center gap-3 py-3 text-ink hover:text-accent"
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-accent-tint">
-                    <Icon className="h-5 w-5 text-accent" strokeWidth={1.75} aria-hidden="true" />
+                    <Icon
+                      className="h-5 w-5 text-accent"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
                   </span>
                   <span className="flex-1 font-medium">{title}</span>
                   <ArrowRight

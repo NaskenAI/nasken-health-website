@@ -8,8 +8,9 @@ export default function About() {
         <h2 id="about-heading">About</h2>
         <div>
           <p className="lead">
-            Nasken Health was founded in 2025 by Sandesh GV, who has worked as a software engineer
-            for more than 13 years, at Bosch, Oracle and Meta. He is based in Boston.
+            Nasken Health was founded in 2025 by Sandesh GV, who has worked as a
+            software engineer for more than 13 years, at Bosch, Oracle and Meta. He is
+            based in Boston.
           </p>
           <p className="mt-3">
             <Link to="/about" className="link font-medium">

@@ -21,18 +21,23 @@ export default function About() {
             role="img"
             aria-label="Photo of Sandesh GV to be added"
           >
-            <UserRound className="h-16 w-16 text-ink-muted/60" strokeWidth={1.5} aria-hidden="true" />
+            <UserRound
+              className="h-16 w-16 text-ink-muted/60"
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
           </div>
 
           <div className="max-w-prose">
             <h2>Sandesh GV</h2>
             <p className="mt-1 font-medium text-accent">Founder</p>
             <p className="mt-4 text-ink-muted">
-              Nasken Health is the healthcare practice of Nasken Inc., founded by Sandesh GV in
-              2025. Sandesh has worked as a software engineer for more than 13 years, at Bosch,
-              Oracle and Meta. He is a member of the HIMSS Digital Transformation Committee and an
-              IEEE Senior Member, and holds an MS in Engineering from the University of
-              Massachusetts Amherst. He is based in Boston.
+              Nasken Health is the healthcare practice of Nasken Inc., founded by
+              Sandesh GV in 2025. Sandesh has worked as a software engineer for more
+              than 13 years, at Bosch, Oracle and Meta. He is a member of the HIMSS
+              Digital Transformation Committee and an IEEE Senior Member, and holds an
+              MS in Engineering from the University of Massachusetts Amherst. He is
+              based in Boston.
             </p>
 
             <ul className="mt-6 space-y-2">

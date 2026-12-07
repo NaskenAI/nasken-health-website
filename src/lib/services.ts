@@ -19,21 +19,21 @@ export const SERVICES = [
   {
     Icon: Plug,
     title: "EHR integration and FHIR engineering",
-    text: "We build SMART on FHIR apps and EHR marketplace integrations, and convert and validate legacy data. We also build FHIR APIs for CMS interoperability requirements.",
+    text: "We build SMART on FHIR apps and EHR marketplace integrations, and convert and validate legacy data. We also build FHIR APIs for interoperability requirements such as the CMS rules in the US.",
     receives: "Working integrations and a data-quality report.",
   },
   {
     Icon: Lock,
     title: "Security controls for procurement",
-    text: "We implement the technical controls that health-system questionnaires check, such as PHI access logging, encryption, MFA and access reviews, and prepare the technical answers and evidence. We don't perform audits or issue certifications.",
+    text: "We implement the technical controls that health-system questionnaires check, such as access logging for patient data (PHI), encryption, MFA and access reviews, and prepare the technical answers and evidence. We don't perform audits or issue certifications.",
     receives:
-      "The controls in place and a documented evidence set, ready for a SOC 2 or HITRUST auditor.",
+      "The controls in place and a documented evidence set, ready for an external security auditor, for example for SOC 2 or HITRUST.",
   },
   {
     Icon: Compass,
     title: "Part-time technical lead",
     text: "For early-stage teams without a senior engineer, a few days a month. We help with architecture decisions, design and code review, and hiring engineers.",
     receives:
-      "Architecture decisions, design and code reviews, and help hiring engineers.",
+      "An agreed number of days each month, with written records of the main architecture decisions.",
   },
 ];

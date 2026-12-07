@@ -1,5 +1,5 @@
-// Products without public backing are listed here only: one line each, labelled
-// "In development", with no claims about use, results or availability dates.
+// Products without public backing are listed only as cards like this: labelled
+// "In development", one or two sentences, no claims about use, results or dates.
 const products = [
   {
     name: "Between-session journaling app",
@@ -7,22 +7,18 @@ const products = [
   },
 ];
 
-export default function InDevelopment() {
+export default function InDevelopmentCards() {
   return (
-    <section id="in-development" aria-label="In development" className="section-y border-t border-line">
-      <div className="section">
-        <ul className="grid gap-6 md:grid-cols-3">
-          {products.map((p) => (
-            <li key={p.name} className="card md:col-span-2">
-              <p className="inline-block rounded bg-accent-tint px-2 py-0.5 text-sm font-medium text-accent-dark">
-                In development
-              </p>
-              <h3 className="mt-3">{p.name}</h3>
-              <p className="mt-2 text-ink-muted">{p.text}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    <>
+      {products.map((p) => (
+        <article key={p.name} id="in-development" className="card flex flex-col">
+          <p className="w-fit rounded bg-accent-tint px-2 py-0.5 text-sm font-medium text-accent-dark">
+            In development
+          </p>
+          <h3 className="mt-3">{p.name}</h3>
+          <p className="mt-2 text-ink-muted">{p.text}</p>
+        </article>
+      ))}
+    </>
   );
 }

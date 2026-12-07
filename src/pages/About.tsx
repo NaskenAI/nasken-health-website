@@ -13,11 +13,11 @@ export default function About() {
       <section className="section section-y">
         <h1>About</h1>
 
-        <div className="mt-10 grid gap-8 sm:grid-cols-[160px_1fr] sm:gap-10">
+        <div className="mt-8 grid gap-6 sm:grid-cols-[140px_1fr] sm:gap-10">
           {/* Headshot placeholder. Replace with:
               <img src="/images/sandesh-gv.jpg" alt="Sandesh GV" width="160" height="160" className="h-40 w-40 rounded-full object-cover" /> */}
           <div
-            className="flex h-40 w-40 items-center justify-center rounded-full border border-line bg-white"
+            className="flex h-[140px] w-[140px] items-center justify-center rounded-full border border-line bg-white"
             role="img"
             aria-label="Photo of Sandesh GV to be added"
           >
@@ -43,7 +43,7 @@ export default function About() {
               </li>
             </ul>
 
-            <p className="mt-8">
+            <p className="mt-6">
               <a href={BOOKING_URL} {...external} className="btn-primary">
                 Book a 30-minute call
               </a>

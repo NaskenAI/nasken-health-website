@@ -13,7 +13,7 @@ const linkClass = "text-ink-muted hover:text-accent underline-offset-4 hover:und
 export default function Footer() {
   return (
     <footer className="border-t border-line bg-white">
-      <div className="section py-12 grid gap-10 md:grid-cols-[2fr_1fr_1fr]">
+      <div className="section py-10 grid gap-8 md:grid-cols-[2fr_1fr_1fr]">
         <div>
           <p className="font-semibold text-ink mb-3">Nasken Health</p>
           <p className="text-ink-muted max-w-prose mb-4">
@@ -64,7 +64,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-line">
-        <p className="section py-5 text-sm text-ink-muted">© 2026 Nasken Inc.</p>
+        <p className="section py-4 text-sm text-ink-muted">© 2026 Nasken Inc.</p>
       </div>
     </footer>
   );

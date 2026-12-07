@@ -4,7 +4,6 @@ import Seo from "@/components/Seo";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import Work from "@/components/Work";
-import InDevelopment from "@/components/InDevelopment";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
 
@@ -28,7 +27,6 @@ export default function Index() {
       <Hero />
       <Services />
       <Work />
-      <InDevelopment />
       <About />
       <Contact />
     </>

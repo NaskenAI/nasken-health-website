@@ -1,6 +1,6 @@
 # naskenhealth.com
 
-Source for [naskenhealth.com](https://www.naskenhealth.com), the website of **Nasken Health**, the healthcare practice of Nasken Inc., Boston. For Nasken's work outside healthcare, see [nasken.ai](https://www.nasken.ai) (a separate site, not in this repo).
+Source for [naskenhealth.com](https://www.naskenhealth.com), the website of **Nasken Health**, the healthcare practice of Nasken Inc., Boston.
 
 ## What the site covers
 

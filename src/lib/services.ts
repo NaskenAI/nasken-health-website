@@ -1,20 +1,39 @@
-import { ClipboardCheck, Database, FileSearch } from "lucide-react";
+import { ClipboardCheck, Compass, FileSearch, Lock, Plug } from "lucide-react";
 
-// The three services, shared by the hero summary and the Services section.
+// The five services, in order. Shared by the hero summary and the Services section.
+// Wording rules: plain, no prices, no certification or compliance claims.
 export const SERVICES = [
   {
     Icon: ClipboardCheck,
-    title: "Technical assessment for digital health teams",
-    text: "A two-week review of your product's architecture, data handling and engineering practices, for a fixed fee. It ends with a written report and a prioritised roadmap.",
-  },
-  {
-    Icon: Database,
-    title: "Healthcare data and FHIR engineering",
-    text: "We convert legacy CSV and EHR exports to FHIR, map local codes to standard terminologies and validate the output against the relevant profiles. You receive the converted data and a data-quality report.",
+    title: "Health-system readiness review",
+    text: "A two-week, fixed-fee review of your product. We check it against what health-system security, AI and integration reviews ask for.",
+    receives: "A prioritised gap list and a roadmap.",
   },
   {
     Icon: FileSearch,
-    title: "Clinical AI evaluation",
-    text: "We test AI-generated clinical text, such as AI scribe notes, against its source. You receive written test sets and measured results.",
+    title: "Clinical AI evaluation and monitoring",
+    text: "We test AI output, such as AI scribe notes, against its source before release. After launch, we build monitoring into the product.",
+    receives:
+      "Test sets, measured results, a monitoring plan and an evidence pack for buyer reviews.",
+  },
+  {
+    Icon: Plug,
+    title: "EHR integration and FHIR engineering",
+    text: "We build SMART on FHIR apps and EHR marketplace integrations, and convert and validate legacy data. We also build FHIR APIs for CMS interoperability requirements.",
+    receives: "Working integrations and a data-quality report.",
+  },
+  {
+    Icon: Lock,
+    title: "Security controls for procurement",
+    text: "We implement the technical controls that health-system questionnaires check, such as PHI access logging, encryption, MFA and access reviews, and prepare the technical answers and evidence. We don't perform audits or issue certifications.",
+    receives:
+      "The controls in place and a documented evidence set, ready for a SOC 2 or HITRUST auditor.",
+  },
+  {
+    Icon: Compass,
+    title: "Part-time technical lead",
+    text: "For early-stage teams without a senior engineer, a few days a month. We help with architecture decisions, design and code review, and hiring engineers.",
+    receives:
+      "Architecture decisions, design and code reviews, and help hiring engineers.",
   },
 ];

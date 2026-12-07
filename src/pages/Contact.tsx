@@ -19,7 +19,8 @@ export default function ContactPage() {
       <section className="section section-y">
         <h1>Contact</h1>
         <p className="lead mt-3">
-          Email us or book a 30-minute call to talk about your project.
+          Email us or book a 30-minute call to talk about your project. We work remotely
+          with healthcare teams worldwide.
         </p>
 
         <div className="mt-8 grid gap-5 md:grid-cols-2">

@@ -1,5 +1,7 @@
 {
   "routes": [
+    { "src": "/team/?", "status": 308, "headers": { "Location": "/about" } },
+    { "src": "/fellowships/?", "status": 308, "headers": { "Location": "/" } },
     { "handle": "filesystem" },
     { "src": "/.*", "dest": "/index.html" }
   ]

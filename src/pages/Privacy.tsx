@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import React from "react";
-import { Link } from "react-router-dom";
+import Footer from "@/components/Footer";
 
 const Privacy = () => {
   const updated = "30-Apr-2025";
@@ -27,7 +27,7 @@ const Privacy = () => {
         <p className="text-slate-700 mb-6">
           This Privacy Policy describes how <strong>Nasken Inc. (d/b/a Nasken Health)</strong>,
           867 Boylston Street, 5th Floor, Boston, MA 02116, USA
-          (<a className="text-sky-700" href="mailto:contact@nasken.ai">contact@nasken.ai</a>)
+          (<a className="text-sky-700" href="mailto:info@nasken.ai">info@nasken.ai</a>)
           collects, uses, and discloses information when you use our website
           (<span className="text-slate-900">https://www.naskenhealth.com</span>) (the “Service”).
           By accessing or using the Service, you consent to this Policy. If you do not agree,
@@ -87,11 +87,11 @@ const Privacy = () => {
         <p className="text-slate-700 mb-4">
           We may use cookies and similar tech for essential functions and basic analytics.
           You can control cookies in your browser. For details, see our{" "}
-          <Link to="/cookies" className="text-sky-700">Cookie Policy</Link>.
+          Cookie Policy.
         </p>
         <button
           type="button"
-          onClick={() => (window as any).revisitConsent?.()}
+          onClick={() => (window as Window & { revisitConsent?: () => void }).revisitConsent?.()}
           className="inline-flex items-center px-4 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-800"
         >
           Revisit consent
@@ -110,7 +110,7 @@ const Privacy = () => {
         </p>
         <p className="text-slate-700 mb-6">
           To exercise rights, contact{" "}
-          <a className="text-sky-700" href="mailto:contact@nasken.ai">contact@nasken.ai</a>.
+          <a className="text-sky-700" href="mailto:info@nasken.ai">info@nasken.ai</a>.
           You may also lodge a complaint with your supervisory authority.
         </p>
 
@@ -134,9 +134,11 @@ const Privacy = () => {
           <br />
           867 Boylston Street, 5th Floor, Boston, MA 02116, USA
           <br />
-          <a className="text-sky-700" href="mailto:contact@nasken.ai">contact@nasken.ai</a>
+          <a className="text-sky-700" href="mailto:info@nasken.ai">info@nasken.ai</a>
         </p>
       </section>
+
+      <Footer />
     </main>
   );
 };

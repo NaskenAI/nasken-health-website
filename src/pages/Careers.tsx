@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import Footer from "@/components/Footer-2";
+import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
 
 export default function Careers() {
@@ -9,7 +9,7 @@ export default function Careers() {
         <title>Careers — Nasken Health</title>
         <meta
           name="description"
-          content="Explore career opportunities at Nasken Health. Share your LinkedIn profile to be considered for future roles in digital health and AI innovation."
+          content="Explore career opportunities at Nasken Health. Share your LinkedIn profile to be considered for future roles at Nasken Health."
         />
         <link rel="canonical" href="https://www.naskenhealth.com/careers" />
       </Helmet>
@@ -99,10 +99,10 @@ export default function Careers() {
         <p className="mt-6 text-sm text-ink-900/70">
           Prefer email? Send your LinkedIn profile or message to{" "}
           <a
-            href="mailto:contact@nasken.ai"
+            href="mailto:info@nasken.ai"
             className="text-leaf-600 hover:text-leaf-700 underline"
           >
-            contact@nasken.ai
+            info@nasken.ai
           </a>
           .
         </p>

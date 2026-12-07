@@ -1,58 +1,32 @@
-import { Mail, Users, FileText } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Mail } from "lucide-react";
+import { BOOKING_URL, CONTACT_EMAIL, CONTACT_MAILTO, external } from "@/lib/links";
 
 const Contact = () => {
-  const contactTypes = [
-    {
-      icon: <Users className="w-6 h-6 text-leaf-400" />,
-      title: "Partnerships",
-      description:
-        "Clinical collaborations and research partnerships",
-    },
-    {
-      icon: <FileText className="w-6 h-6 text-leaf-400" />,
-      title: "Research Collaboration",
-      description:
-        "Academic partnerships and joint research initiatives",
-    },
-    {
-      icon: <Mail className="w-6 h-6 text-leaf-400" />,
-      title: "General Contact",
-      description:
-        "For all other inquiries or to discuss how Nasken Health can support your organization's digital health initiatives",
-    },
-  ];
-
   return (
     <section id="contact" className="py-20 bg-ink-900 text-white">
-      <div className="text-center mb-12">
-        <h2 className="text-4xl font-semibold text-white mb-4">
-          Contact & Partnerships
-        </h2>
-        <p className="text-lg text-white/80 max-w-3xl mx-auto">
-          We welcome conversations that advance digital health innovation.  
-          Reach out to explore collaboration or partnership opportunities.
+      <div className="text-center px-4">
+        <h2 className="text-4xl font-semibold text-white mb-4">Contact</h2>
+        <p className="text-lg text-white/80 max-w-2xl mx-auto mb-10">
+          Email us or book a 30-minute call to talk about your project.
         </p>
-      </div>
 
-      <div className="section grid md:grid-cols-3 gap-8 mb-12">
-        {contactTypes.map((contact, index) => (
-          <div
-            key={index}
-            className="rounded-xl border border-white/10 text-center p-8 hover:shadow-soft transition"
-            style={{ background: "var(--card)" }}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href={CONTACT_MAILTO}
+            className="inline-flex items-center gap-2 rounded-lg px-5 py-3 font-medium border border-white/30 text-white hover:bg-white/10"
           >
-            <div className="flex justify-center mb-4">{contact.icon}</div>
-            <h3 className="font-semibold text-lg mb-2">{contact.title}</h3>
-            <p className="text-sm text-white/70 mb-6">{contact.description}</p>
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center rounded-lg px-5 py-3 font-medium text-gray-900 bg-white hover:bg-gray-100 transition shadow-sm"
-            >
-              Contact Us
-            </Link>
-          </div>
-        ))}
+            <Mail className="w-5 h-5 text-leaf-400" aria-hidden="true" />
+            {CONTACT_EMAIL}
+          </a>
+          <a
+            href={BOOKING_URL}
+            {...external}
+            className="rounded-lg px-5 py-3 font-medium text-white shadow-soft"
+            style={{ background: "var(--btn)" }}
+          >
+            Book a 30-minute call
+          </a>
+        </div>
       </div>
     </section>
   );

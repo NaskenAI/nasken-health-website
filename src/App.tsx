@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -7,11 +7,10 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
-import Fellowships from "./pages/Fellowships";
 import Contact from "./pages/Contact";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
-import Team from "./pages/Team";
+import About from "./pages/About";
 import Careers from "./pages/Careers";
 
 const queryClient = new QueryClient();
@@ -36,22 +35,13 @@ const App = () => (
             path="/"
             element={
               <>
-                <Helmet><title>Nasken Health</title></Helmet>
+                <Helmet><title>Nasken Health — Healthcare technology consulting</title></Helmet>
                 <Canonical path="/" />
                 <Index />
               </>
             }
           />
-          <Route
-            path="/fellowships"
-            element={
-              <>
-                <Helmet><title>Fellowships — Nasken Health</title></Helmet>
-                <Canonical path="/fellowships" />
-                <Fellowships />
-              </>
-            }
-          />
+          <Route path="/fellowships" element={<Navigate to="/" replace />} />
           <Route
             path="/contact"
             element={
@@ -83,15 +73,16 @@ const App = () => (
             }
           />
           <Route
-            path="/team"
+            path="/about"
             element={
               <>
-                <Helmet><title>Team — Nasken Health</title></Helmet>
-                <Canonical path="/team" />
-                <Team />
+                <Helmet><title>About — Nasken Health</title></Helmet>
+                <Canonical path="/about" />
+                <About />
               </>
             }
           />
+          <Route path="/team" element={<Navigate to="/about" replace />} />
           <Route
             path="/careers"
             element={

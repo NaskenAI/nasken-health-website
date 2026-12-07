@@ -1,5 +1,6 @@
-import { Brain, Heart, Shield } from "lucide-react";
+import { Link } from "react-router-dom";
 import healthcareTeam from "@/assets/healthcare-team.jpg";
+import { NASKEN_URL, external } from "@/lib/links";
 
 const About = () => {
   return (
@@ -7,68 +8,41 @@ const About = () => {
       <div className="section grid lg:grid-cols-2 gap-12 items-center">
         {/* Text */}
         <div>
-          <h2 className="text-4xl font-semibold text-white mb-4">
-            About Nasken Health
-          </h2>
+          <h2 className="text-4xl font-semibold text-white mb-4">About Nasken Health</h2>
 
           <div className="space-y-6 text-white/80">
             <p>
-              Nasken Health is a Boston-based digital health startup developing
-              AI-powered tools for remote patient monitoring, therapy data
-              summarization, and predictive health analytics. Our platform helps
-              clinicians and mental health professionals transform unstructured
-              notes and self-reported data into clear, actionable insights.
+              Nasken Health is the healthcare practice of Nasken Inc., founded by Sandesh GV in
+              2025. We work with teams building digital health products on technical
+              assessments, healthcare data engineering and the evaluation of clinical AI.
             </p>
             <p>
-              Our mission is to bridge the gap between traditional care delivery
-              and intelligent digital systems by securely analyzing patient-generated
-              data between visits. We use privacy-preserving machine learning to
-              support better engagement, early risk detection, and personalized care.
-            </p>
-            <p>
-              Current pilots include an AI-supported therapy session summarization
-              tool that assists clinicians in tracking progress, improving outcomes,
-              and enhancing collaboration across care teams.
-            </p>
-          </div>
-
-          {/* Feature Tiles */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
-            {[
-              {
-                Icon: Brain,
-                title: "AI-Powered",
-                text: "Machine learning for real-time clinical insights",
-              },
-              {
-                Icon: Heart,
-                title: "Patient-Centered",
-                text: "Enhancing engagement and therapeutic outcomes",
-              },
-              {
-                Icon: Shield,
-                title: "Privacy-First",
-                text: "HIPAA-compliant and secure by design",
-              },
-            ].map(({ Icon, title, text }) => (
-              <div
-                key={title}
-                className="rounded-xl border border-white/10 p-5 text-center text-white shadow-soft"
-                style={{ background: "var(--card)" }}
+              For work outside healthcare, see{" "}
+              <a
+                href={NASKEN_URL}
+                {...external}
+                className="text-leaf-400 hover:text-leaf-300 underline underline-offset-4"
               >
-                <Icon className="w-8 h-8 text-leaf-400 mx-auto mb-3" />
-                <h3 className="font-semibold text-sm text-white">{title}</h3>
-                <p className="text-xs text-white/70 mt-1">{text}</p>
-              </div>
-            ))}
+                nasken.ai
+              </a>
+              .
+            </p>
+            <p>
+              <Link
+                to="/about"
+                className="text-leaf-400 hover:text-leaf-300 underline underline-offset-4"
+              >
+                About the founder
+              </Link>
+            </p>
           </div>
         </div>
 
-        {/* Image */}
+        {/* Image (decorative; replaced in the layout pass) */}
         <div className="relative">
           <img
             src={healthcareTeam}
-            alt="Healthcare professionals using AI technology"
+            alt=""
             className="rounded-xl w-full border border-white/10 shadow-soft"
           />
           <div className="absolute inset-0 rounded-xl bg-leaf-500/10"></div>

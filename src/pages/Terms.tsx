@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import React from "react";
+import Footer from "@/components/Footer";
 
 const Terms = () => {
   return (
@@ -40,8 +40,8 @@ const Terms = () => {
           <li><strong>Registered office:</strong> 867 Boylston Street, 5th Floor, Boston, MA 02116, USA</li>
           <li>
             <strong>Email:</strong>{" "}
-            <a href="mailto:contact@nasken.ai" className="text-sky-700">
-              contact@nasken.ai
+            <a href="mailto:info@nasken.ai" className="text-sky-700">
+              info@nasken.ai
             </a>
           </li>
         </ul>
@@ -86,14 +86,12 @@ const Terms = () => {
             Privacy Policy
           </a>{" "}
           and{" "}
-          <a href="/cookies" className="text-sky-700 underline">
-            Cookie Policy
-          </a>
+          Cookie Policy
           . Users can revisit consent settings below.
         </p>
         <button
           type="button"
-          onClick={() => (window as any).revisitConsent?.()}
+          onClick={() => (window as Window & { revisitConsent?: () => void }).revisitConsent?.()}
           className="inline-flex items-center px-4 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-800"
         >
           Revisit consent
@@ -116,36 +114,13 @@ const Terms = () => {
 
         <p className="text-slate-700 mt-10">
           For questions about these Terms, contact{" "}
-          <a href="mailto:contact@nasken.ai" className="text-sky-700">
-            contact@nasken.ai
+          <a href="mailto:info@nasken.ai" className="text-sky-700">
+            info@nasken.ai
           </a>.
         </p>
       </section>
 
-      {/* Footer */}
-      <section className="bg-ink-900 text-white">
-        <div className="max-w-6xl mx-auto px-4 py-14 grid md:grid-cols-2 gap-8 items-start">
-          <div>
-            <div className="text-2xl font-semibold">Nasken Health</div>
-            <p className="mt-2 text-white/80">AI-powered clinical insights</p>
-          </div>
-          <ul className="text-white/80 space-y-2">
-            <li><a href="#about" className="hover:text-white">About</a></li>
-            <li><a href="#technology" className="hover:text-white">Technology</a></li>
-            <li><a href="#media" className="hover:text-white">News</a></li>
-            <li><a href="#contact" className="hover:text-white">Contact</a></li>
-            <li><a href="https://www.linkedin.com/company/nasken-health/" className="hover:text-white">LinkedIn</a></li>
-          </ul>
-        </div>
-        <div className="max-w-6xl mx-auto px-4 pb-10 text-xs text-white/60 space-y-2">
-          <p>© {new Date().getFullYear()} Nasken Inc. All rights reserved.</p>
-          <p>867 Boylston Street, 5th Floor, Boston, MA 02116, USA</p>
-          <p>
-            <a href="/privacy" className="hover:text-white">Privacy Policy</a> ·{" "}
-            <a href="/terms" className="hover:text-white">Terms of Service</a>
-          </p>
-        </div>
-      </section>
+      <Footer />
     </main>
   );
 };

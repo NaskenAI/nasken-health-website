@@ -1,11 +1,9 @@
 // src/components/Hero.tsx
 import { Link } from "react-router-dom";
 import heroBackground from "@/assets/hero-background.jpg";
+import { BOOKING_URL, external } from "@/lib/links";
 
-const scrollTo = (id: string) => {
-  const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-};
+const navLink = "text-white/80 hover:text-leaf-400";
 
 const Hero = () => {
   return (
@@ -24,54 +22,64 @@ const Hero = () => {
       />
 
       {/* Top-right nav */}
-      <nav className="absolute top-6 right-6 z-20 flex flex-wrap items-center gap-6 text-sm">
-        <button onClick={() => scrollTo("about")} className="text-white/80 hover:text-leaf-400">
+      <nav
+        aria-label="Main"
+        className="absolute top-6 left-4 right-4 sm:left-auto sm:right-6 z-20 flex flex-wrap items-center justify-end gap-x-6 gap-y-3 text-sm"
+      >
+        <a href="#services" className={navLink}>
+          Services
+        </a>
+        <a href="#work" className={navLink}>
+          Work
+        </a>
+        <Link to="/about" className={navLink}>
           About
-        </button>
-        <Link to="/team" className="text-white/80 hover:text-leaf-400">
-          Team
         </Link>
-        <Link to="/careers" className="text-white/80 hover:text-leaf-400">
+        <Link to="/careers" className={navLink}>
           Careers
         </Link>
-        <button onClick={() => scrollTo("technology")} className="text-white/80 hover:text-leaf-400">
-          Technology
-        </button>
-        <Link to="/contact" className="text-white/80 hover:text-leaf-400">
+        <Link to="/contact" className={navLink}>
           Contact
         </Link>
-        <Link to="/fellowships" className="text-white/80 hover:text-leaf-400">
-          Nasken AI Health Fellowships
-        </Link>
+        <a
+          href={BOOKING_URL}
+          {...external}
+          className="rounded-lg px-3 py-1.5 sm:px-4 sm:py-2 font-medium text-white shadow-soft"
+          style={{ background: "var(--btn)" }}
+        >
+          Book a call
+        </a>
       </nav>
 
       {/* Hero content */}
       <div className="relative z-10 text-center max-w-4xl mx-auto px-4">
         <h1 className="text-5xl md:text-6xl font-bold mb-6">Nasken Health</h1>
         <p className="text-xl md:text-2xl text-white/85 mb-8">
-          Advancing digital health with privacy-first clinical AI.
+          Technical assessments, healthcare data engineering and clinical AI evaluation for
+          digital health teams.
         </p>
 
-        <div className="flex items-center justify-center gap-3">
-          <Link
-            to="/contact"
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a
+            href={BOOKING_URL}
+            {...external}
             className="rounded-lg px-5 py-3 font-medium text-white shadow-soft"
             style={{ background: "var(--btn)" }}
           >
-            Get early access
-          </Link>
+            Book a 30-minute call
+          </a>
 
-          <a
-            href="#technology"
+          <Link
+            to="/contact"
             className="rounded-lg px-5 py-3 font-medium border border-white/30 text-white hover:bg-white/10"
           >
-            Request Demo
-          </a>
+            Contact us
+          </Link>
         </div>
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10" aria-hidden="true">
         <div className="w-6 h-10 border-2 border-leaf-400 rounded-full flex justify-center">
           <div className="w-1 h-3 bg-leaf-400 rounded-full mt-2 animate-pulse" />
         </div>

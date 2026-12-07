@@ -7,11 +7,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!name || !email || !message) return res.status(400).json({ error: "Missing fields" });
 
   // Simple spam honeypot: block if hidden field is filled
-  if ((req.body as any)._hp) return res.status(200).json({ ok: true });
+  if ((req.body as { _hp?: string } | undefined)?._hp) return res.status(200).json({ ok: true });
 
   // Send email via Resend (or your provider)
   const apiKey = process.env.RESEND_API_KEY!;
-  const to = process.env.CONTACT_TO!; // e.g. contact@nasken.ai
+  const to = process.env.CONTACT_TO!; // e.g. info@nasken.ai
 
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",

@@ -1,107 +1,40 @@
 import { Helmet } from "react-helmet-async";
-import Footer from "@/components/Footer-2";
-import { Link } from "react-router-dom";
+import { Mail } from "lucide-react";
+import Footer from "@/components/Footer";
+import { BOOKING_URL, CONTACT_EMAIL, CONTACT_MAILTO, external } from "@/lib/links";
 
-export default function Careers() {
+export default function Contact() {
   return (
     <main className="bg-white text-ink-900">
       <Helmet>
-        <title>Careers — Nasken Health</title>
-        <link rel="canonical" href="https://www.naskenhealth.com/careers" />
+        <meta
+          name="description"
+          content="Contact Nasken Health by email or book a 30-minute call."
+        />
       </Helmet>
 
-      {/* Header */}
       <section className="section py-16 text-center">
-        <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-3">
-          Careers
-        </h1>
-        <p className="text-ink-900/70 max-w-2xl mx-auto">
-          No current openings. You can still share your LinkedIn profile, and we’ll reach out if there’s a fit.
+        <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-3">Contact</h1>
+        <p className="text-ink-900/70 max-w-2xl mx-auto mb-10">
+          Email us or book a 30-minute call to talk about your project.
         </p>
-      </section>
 
-      {/* Submission form */}
-      <section className="section pb-20 max-w-3xl mx-auto">
-        <form
-          action="https://formspree.io/f/mqaygpaa"
-          method="POST"
-          className="grid grid-cols-1 gap-4"
-        >
-          <input
-            type="hidden"
-            name="_redirect"
-            value="https://www.naskenhealth.com/careers?sent=1"
-          />
-          <input type="text" name="_gotcha" style={{ display: "none" }} />
-
-          <div>
-            <label className="block text-sm text-ink-900/70 mb-1">Full name *</label>
-            <input
-              name="name"
-              required
-              className="w-full rounded-lg border border-slate-300 p-3 focus:outline-none focus:ring-2 focus:ring-leaf-400"
-              placeholder="Your name"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm text-ink-900/70 mb-1">Email *</label>
-            <input
-              type="email"
-              name="email"
-              required
-              className="w-full rounded-lg border border-slate-300 p-3 focus:outline-none focus:ring-2 focus:ring-leaf-400"
-              placeholder="you@company.com"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm text-ink-900/70 mb-1">LinkedIn Profile *</label>
-            <input
-              name="linkedin"
-              required
-              className="w-full rounded-lg border border-slate-300 p-3 focus:outline-none focus:ring-2 focus:ring-leaf-400"
-              placeholder="https://www.linkedin.com/in/username"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm text-ink-900/70 mb-1">Notes</label>
-            <textarea
-              name="message"
-              rows={6}
-              className="w-full rounded-lg border border-slate-300 p-3 focus:outline-none focus:ring-2 focus:ring-leaf-400"
-              placeholder="Tell us about your interests, skills, or goals."
-            />
-          </div>
-
-          <p className="text-sm text-ink-900/70">
-            By submitting you agree to our{" "}
-            <Link to="/privacy" className="text-leaf-600 hover:text-leaf-700 underline">
-              Privacy Policy
-            </Link>.
-          </p>
-
-          <div>
-            <button
-              type="submit"
-              className="inline-flex items-center justify-center rounded-lg border-2 border-ink-900 px-5 py-3 text-ink-900 hover:bg-ink-900 hover:text-white transition"
-            >
-              Submit
-            </button>
-          </div>
-        </form>
-
-        <p className="mt-6 text-sm text-ink-900/70">
-          Prefer email? Send your LinkedIn profile or message to{" "}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
-            href="mailto:contact@nasken.ai"
-            className="text-leaf-600 hover:text-leaf-700 underline"
+            href={CONTACT_MAILTO}
+            className="inline-flex items-center gap-2 rounded-lg border-2 border-slate-300 px-5 py-3 text-ink-900 hover:border-ink-900 transition"
           >
-            contact@nasken.ai
+            <Mail className="w-5 h-5 text-leaf-700" aria-hidden="true" />
+            {CONTACT_EMAIL}
           </a>
-          .
-        </p>
+          <a
+            href={BOOKING_URL}
+            {...external}
+            className="inline-flex items-center justify-center rounded-lg border-2 border-ink-900 px-5 py-3 text-ink-900 hover:bg-ink-900 hover:text-white transition"
+          >
+            Book a 30-minute call
+          </a>
+        </div>
       </section>
 
       <Footer />

@@ -1,73 +1,30 @@
-# Welcome to your Lovable project
+# naskenhealth.com
 
-## Project info
+Source for [naskenhealth.com](https://www.naskenhealth.com), the website of **Nasken Health**, the healthcare practice of Nasken Inc., Boston. For Nasken's work outside healthcare, see [nasken.ai](https://www.nasken.ai) (a separate site, not in this repo).
 
-**URL**: https://lovable.dev/projects/a18fbf58-7a8d-40dd-b422-a6d130aa27e1
+## What the site covers
 
-## How can I edit this code?
+- **Services:** technical assessment for digital health teams; healthcare data and FHIR engineering; clinical AI evaluation.
+- **Work:** [scribecheck](https://github.com/NaskenAI/scribecheck), an open-source, pre-alpha tool that checks AI-written clinical notes against the consultation transcript.
+- **In development:** a between-session journaling app (not yet available).
+- **About:** the founder, Sandesh GV.
+- **Contact:** info@nasken.ai, or book a 30-minute call through Calendly.
 
-There are several ways of editing your application.
+## Editing
 
-**Use Lovable**
+- Links, the contact email, the address and the Calendly URL are defined once in `src/lib/links.ts`. Keep `utm_source=naskenhealth` on the Calendly URL.
+- Home-page sections live in `src/components/`, pages in `src/pages/`, and routes and redirects in `src/App.tsx` and `vercel.json`.
+- Page-level meta tags are in `index.html` and each page's `<Helmet>` block. Update `public/sitemap.xml` when adding or removing a page.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/a18fbf58-7a8d-40dd-b422-a6d130aa27e1) and start prompting.
+## Development
 
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Requires Node.js and npm.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm install
+npm run dev     # http://localhost:8080
+npm run build   # production build in dist/
+npm run lint
 ```
 
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/a18fbf58-7a8d-40dd-b422-a6d130aa27e1) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Built with Vite, React, TypeScript and Tailwind CSS. Deployed on Vercel.

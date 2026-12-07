@@ -12,8 +12,8 @@ export default function Hero() {
             Healthcare technology consulting for digital health teams.
           </h1>
           <p className="lead mt-4 text-lg">
-            Technical assessments, healthcare data and FHIR engineering, and clinical AI
-            evaluation. We work remotely with healthcare teams worldwide.
+            We help digital health companies get through health-system reviews:
+            integration, security, and AI that is tested and monitored.
           </p>
           <div className="mt-7">
             <a href={BOOKING_URL} {...external} className="btn-primary">

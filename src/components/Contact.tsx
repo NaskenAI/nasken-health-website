@@ -13,7 +13,8 @@ export default function Contact() {
         <div>
           <h2 id="contact-heading">Contact</h2>
           <p className="mt-2 text-ink-muted">
-            Email us or book a 30-minute call to talk about your project.
+            Email us or book a 30-minute call to talk about your project. We work
+            remotely with healthcare teams worldwide.
           </p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">

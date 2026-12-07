@@ -22,7 +22,7 @@ export default function Index() {
       <Seo
         path="/"
         title="Nasken Health — Healthcare technology consulting"
-        description="Nasken Health is the healthcare practice of Nasken Inc., Boston: technical assessments for digital health teams, healthcare data and FHIR engineering, and clinical AI evaluation."
+        description="We help digital health companies get through health-system reviews: integration, security, and AI that is tested and monitored."
       />
       <Hero />
       <Services />

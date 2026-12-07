@@ -4,7 +4,7 @@ Source for [naskenhealth.com](https://www.naskenhealth.com), the website of **Na
 
 ## What the site covers
 
-- **Services:** technical assessment for digital health teams; healthcare data and FHIR engineering; clinical AI evaluation.
+- **Services:** health-system readiness review; clinical AI evaluation and monitoring; EHR integration and FHIR engineering; security controls for procurement; part-time technical lead.
 - **Work:** [scribecheck](https://github.com/NaskenAI/scribecheck), an open-source, pre-alpha tool that checks AI-written clinical notes against the consultation transcript.
 - **In development:** a between-session journaling app and post-discharge risk identification (neither available yet).
 - **About:** the founder, Sandesh GV.

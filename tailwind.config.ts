@@ -1,27 +1,20 @@
 import type { Config } from "tailwindcss";
 
+// Palette: off-white paper, near-black ink, one accent (deep teal-green).
+// Contrast on paper (#FAFAF7): ink 15.9:1, ink-muted 7.4:1, accent 6.0:1;
+// white on accent 6.2:1 — all pass WCAG 2.1 AA for body text.
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        ink: { 900: "#0A0E17", 800: "#0F1824" },
-        leaf: {
-          50: "#ECFDF5",
-          100: "#D1FAE5",
-          200: "#A7F3D0",
-          300: "#6EE7B7",
-          400: "#34D399",
-          500: "#10B981",
-          600: "#059669",
-          700: "#047857",
-          800: "#065F46",
-          900: "#064E3B",
-        },
-        primary: "#34D399",
+        paper: "#FAFAF7",
+        line: "#E3E3DC",
+        ink: { DEFAULT: "#1A1F2B", muted: "#4A5263" },
+        accent: { DEFAULT: "#0F6E5A", dark: "#0B5847", tint: "#E8F2EF" },
+        primary: "#0F6E5A",
       },
-      boxShadow: { soft: "0 8px 28px rgba(16,185,129,.18)" },
-      borderRadius: { xl: "1rem" },
+      maxWidth: { content: "1140px", prose: "70ch" },
     },
   },
   plugins: [],

@@ -1,27 +1,38 @@
-# Nasken Health — website
+# naskenhealth.com
 
-Marketing site for **Nasken Health**, a unit of Nasken Inc., a Boston-based
-digital health startup building AI tools for remote patient monitoring, therapy
-summarization, and clinical analytics.
+Source for [naskenhealth.com](https://www.naskenhealth.com), the website of **Nasken Health**, the healthcare practice of Nasken Inc., Boston.
 
-**Live:** [www.naskenhealth.com](https://www.naskenhealth.com) — that is the
-canonical domain. Every `<link rel="canonical">` on the site points at
-`https://www.naskenhealth.com`.
+## What the site covers
+
+- **Services:** technical assessment for digital health teams; healthcare data and FHIR engineering; clinical AI evaluation.
+- **Work:** [scribecheck](https://github.com/NaskenAI/scribecheck), an open-source, pre-alpha tool that checks AI-written clinical notes against the consultation transcript.
+- **In development:** a between-session journaling app and post-discharge risk identification (neither available yet).
+- **About:** the founder, Sandesh GV.
+- **Contact:** info@nasken.ai, or book a 30-minute call through Calendly.
+
+## Editing
+
+- Links, the contact email, the address and the Calendly URL are defined once in `src/lib/links.ts`. Keep `utm_source=naskenhealth` on the Calendly URL.
+- Home-page sections live in `src/components/`, pages in `src/pages/`. `Layout.tsx` wraps every page with the header and footer.
+- Routes are in `src/App.tsx` (`AppRoutes`). Redirects are in both `src/App.tsx` and `vercel.json`. When adding a page, also add it to `scripts/prerender.mjs` and `public/sitemap.xml`.
+- Colours and type are set in `tailwind.config.ts` and `src/index.css`.
+- Each page sets its title, description, canonical URL and Open Graph tags with `<Seo>` (`src/components/Seo.tsx`). `index.html` holds the defaults, which the prerender step replaces per page.
 
 ## Stack
 
-|            |                                                                |
-| ---------- | -------------------------------------------------------------- |
-| Build      | Vite 7                                                         |
-| Language   | TypeScript 5.9, `strict` enabled                               |
-| UI         | React 18, Tailwind CSS 3.4                                     |
-| Routing    | react-router-dom 7 (`BrowserRouter`)                           |
-| Head tags  | react-helmet-async 3                                           |
-| Components | shadcn-ui on Radix primitives                                  |
-| Icons      | lucide-react                                                   |
-| Lint       | ESLint 9 flat config, typescript-eslint, react-hooks, jsx-a11y |
-| Format     | Prettier 3                                                     |
-| Hosting    | Vercel, with one serverless function under `api/`              |
+|           |                                                                  |
+| --------- | ---------------------------------------------------------------- |
+| Build     | Vite 7                                                           |
+| Language  | TypeScript 5.9, `strict` enabled                                 |
+| UI        | React 18, Tailwind CSS 3.4                                       |
+| Routing   | react-router-dom 7 (`BrowserRouter`)                             |
+| Head tags | react-helmet-async 3                                             |
+| Icons     | lucide-react                                                     |
+| Lint      | ESLint 9 flat config, typescript-eslint, react-hooks, jsx-a11y   |
+| Format    | Prettier 3                                                       |
+| Hosting   | Vercel, static prerendered pages (plus an unused `api/` handler) |
+
+The site uses the system font stack and Lucide icons (ISC licence).
 
 ## Running locally
 
@@ -47,38 +58,24 @@ npm run dev        # http://localhost:8080
 
 ## Environment variables
 
-Copy `.env.example` to `.env.local` for local work. In production these are set
-in the Vercel project settings. `.env.local` is gitignored; never commit a key.
-
-| Variable         | Used by          | Purpose                                      |
-| ---------------- | ---------------- | -------------------------------------------- |
-| `RESEND_API_KEY` | `api/contact.ts` | Resend API key used to send form submissions |
-| `CONTACT_TO`     | `api/contact.ts` | Inbox that receives submissions              |
-
-The `from` address in `api/contact.ts` is `no-reply@nasken.ai`, so **nasken.ai
-must be a verified sending domain in Resend** or every send is rejected. With
-either variable unset the endpoint returns 500 and the forms show their error
-state, which points the user at `contact@nasken.ai`.
+`api/contact.ts` and `.env.example` (`RESEND_API_KEY`, `CONTACT_TO`) are kept
+from earlier work, but no page on the site currently sends a form to the
+endpoint. Contact is by email (info@nasken.ai) or the Calendly link.
 
 ## Routes
 
-| Route                    | Page                          |
-| ------------------------ | ----------------------------- |
-| `/`                      | Home                          |
-| `/team`                  | Team                          |
-| `/careers`               | Careers                       |
-| `/fellowships`           | Fellowship programme          |
-| `/news/nvidia-inception` | NVIDIA Inception announcement |
-| `/privacy`               | Privacy Policy                |
-| `/terms`                 | Terms of Service              |
+| Route      | Page             |
+| ---------- | ---------------- |
+| `/`        | Home             |
+| `/about`   | About            |
+| `/contact` | Contact          |
+| `/privacy` | Privacy Policy   |
+| `/terms`   | Terms of Service |
 
-`/contact` permanently redirects to `/careers`. Anything else renders the
-404 page, which is `noindex`.
-
-Per-route `<title>`, description, canonical and Open Graph tags come from
-`src/components/Seo.tsx`, used once per route in `src/App.tsx`. `index.html`
-holds only the site-wide defaults (`og:site_name`, `theme-color`,
-`twitter:card`) and a crawlable `<noscript>` fallback.
+Permanent (308) redirects in `vercel.json`, mirrored in `src/App.tsx`:
+`/team`, `/careers` and `/news/nvidia-inception` go to `/about`;
+`/fellowships` goes to `/`. Any other URL returns HTTP 404 with the site's
+404 page (`noindex`).
 
 ## CI
 
@@ -90,33 +87,26 @@ Node version from `.nvmrc`.
 
 Vercel builds from `main` and deploys to `www.naskenhealth.com`.
 
-`vercel.json` holds the SPA rewrite (excluding `/api`, `/assets` and anything
-with a file extension, so real files are still served), the `/contact`
-redirect, and the security headers: HSTS, `X-Content-Type-Options`,
-`Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, and a
-Content-Security-Policy in **report-only** mode.
+`vercel.json` holds the redirects above and the security headers: HSTS,
+`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`,
+`Permissions-Policy`, and a Content-Security-Policy in **report-only** mode.
+There is no SPA rewrite: every route is a prerendered file, and Vercel serves
+`dist/404.html` with status 404 for anything else.
 
 ## Prerendering
 
-`npm run build` does three things: builds the client bundle, builds an SSR
-bundle from `src/entry-server.tsx`, then runs `scripts/prerender.mjs` to render
-each route to `dist/<route>/index.html`.
+`npm run build` builds the client bundle, builds an SSR bundle from
+`src/entry-server.tsx`, then runs `scripts/prerender.mjs`. That renders each
+route to `dist/<route>/index.html` and the 404 page to `dist/404.html`, so
+crawlers and link previews (LinkedIn, WhatsApp, Slack) see each page's own
+content and head tags without running JavaScript.
 
-That matters because crawlers and link unfurlers — LinkedIn, WhatsApp, Slack —
-do not execute JavaScript. Without it every shared URL would show the generic
-`<noscript>` fallback from `index.html` instead of that page's own content and
-metadata.
+The prerender drops the `<title>` and every `data-rh="true"` tag from the
+`index.html` defaults and inserts the route's own tags from
+`src/components/Seo.tsx`, so each page has exactly one of each.
 
-The renderer uses `renderToPipeableStream` with `onAllReady` rather than
-`renderToString`, because the routes are `React.lazy` and `renderToString`
-cannot resolve a lazy component.
-
-The route list in `scripts/prerender.mjs` must be kept in sync with the route
-table in `src/App.tsx`. The 404 route is deliberately not prerendered.
-
-On Vercel the prerendered files win: `rewrites` are only applied after the
-filesystem check, so `/team` serves `dist/team/index.html` and the SPA rewrite
-is the fallback for anything with no prerendered file.
+The route list in `scripts/prerender.mjs` must be kept in sync with
+`AppRoutes` in `src/App.tsx` and with `public/sitemap.xml`.
 
 ## Licence
 

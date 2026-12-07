@@ -3,57 +3,63 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Nasken Health — AI-Powered Clinical Insights</title>
+    <!-- Defaults for crawlers that don't run JavaScript. Tags marked data-rh are
+         replaced per page by src/components/Seo.tsx. -->
+    <title>Nasken Health — Healthcare technology consulting</title>
     <meta
+      data-rh="true"
       name="description"
-      content="Nasken Health builds AI-assisted remote patient monitoring, post-discharge risk identification, and health data interoperability for small and rural clinics."
+      content="Nasken Health is the healthcare practice of Nasken Inc., Boston: technical assessments for digital health teams, healthcare data and FHIR engineering, and clinical AI evaluation."
     />
-
-    <!-- Canonical is set per route by src/components/Seo.tsx -->
+    <link data-rh="true" rel="canonical" href="https://www.naskenhealth.com/" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#0284c7" />
+    <meta name="theme-color" content="#FAFAF7" />
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="Nasken Health — AI-Powered Clinical Insights" />
+    <meta data-rh="true" property="og:type" content="website" />
+    <meta data-rh="true" property="og:site_name" content="Nasken Health" />
     <meta
+      data-rh="true"
+      property="og:title"
+      content="Nasken Health — Healthcare technology consulting"
+    />
+    <meta
+      data-rh="true"
       property="og:description"
-      content="AI-assisted remote patient monitoring, post-discharge risk identification, and health data interoperability for small and rural clinics."
+      content="Nasken Health is the healthcare practice of Nasken Inc., Boston: technical assessments for digital health teams, healthcare data and FHIR engineering, and clinical AI evaluation."
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.naskenhealth.com/" />
-    <meta property="og:site_name" content="Nasken Health" />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Nasken Health — AI-Powered Clinical Insights" />
+    <meta data-rh="true" property="og:url" content="https://www.naskenhealth.com/" />
     <meta
+      data-rh="true"
+      property="og:image"
+      content="https://www.naskenhealth.com/og-image.png"
+    />
+    <meta data-rh="true" property="og:image:width" content="1200" />
+    <meta data-rh="true" property="og:image:height" content="630" />
+    <meta data-rh="true" property="og:image:alt" content="Nasken Health" />
+    <meta data-rh="true" name="twitter:card" content="summary_large_image" />
+    <meta
+      data-rh="true"
+      name="twitter:title"
+      content="Nasken Health — Healthcare technology consulting"
+    />
+    <meta
+      data-rh="true"
       name="twitter:description"
-      content="AI-assisted remote patient monitoring, post-discharge risk identification, and health data interoperability for small and rural clinics."
+      content="Nasken Health is the healthcare practice of Nasken Inc., Boston: technical assessments for digital health teams, healthcare data and FHIR engineering, and clinical AI evaluation."
+    />
+    <meta
+      data-rh="true"
+      name="twitter:image"
+      content="https://www.naskenhealth.com/og-image.png"
     />
 
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
 
-  <body class="antialiased text-slate-800">
+  <body>
     <!-- Crawlable fallback for bots and verifiers -->
-    <noscript>
-      <h1>Nasken Health</h1>
-      <p>
-        Nasken Health is the healthcare initiative of Nasken Inc, based in Boston. We
-        build AI-assisted remote patient monitoring, post-discharge risk identification,
-        and health data interoperability for small and rural clinics.
-      </p>
-      <p>
-        <strong>Key Links:</strong>
-        <a href="https://www.naskenhealth.com/team">Team</a> ·
-        <a href="https://www.naskenhealth.com/careers">Careers</a>
-      </p>
-      <p>
-        Email:
-        <a href="mailto:contact@nasken.ai">contact@nasken.ai</a><br />
-        Address: 867 Boylston Street, 5th Floor, Boston, MA 02116, USA
-      </p>
-    </noscript>
 
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

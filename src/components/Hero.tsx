@@ -1,92 +1,55 @@
-// src/components/Hero.tsx
-import { Link } from "react-router-dom";
-import heroBackground from "@/assets/hero-background.jpg";
+import { ArrowRight } from "lucide-react";
+import SectionLink from "@/components/SectionLink";
+import { SERVICES } from "@/lib/services";
+import { BOOKING_URL, external } from "@/lib/links";
 
-const scrollTo = (id: string) => {
-  const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-};
-
-const Hero = () => {
+export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-ink-900 text-white">
-      {/* Background image with green-tinted overlay */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-30"
-        style={{ backgroundImage: `url(${heroBackground})` }}
-      />
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(900px 500px at 15% 10%, rgba(16,185,129,.18), transparent 60%), radial-gradient(700px 420px at 85% 15%, rgba(5,150,105,.16), transparent 60%)",
-        }}
-      />
-
-      {/* Top-right nav */}
-      <nav className="absolute top-6 right-6 z-20 flex flex-wrap items-center gap-6 text-sm">
-        <button
-          onClick={() => scrollTo("about")}
-          className="text-white/80 hover:text-leaf-400"
-        >
-          About
-        </button>
-        <Link to="/team" className="text-white/80 hover:text-leaf-400">
-          Team
-        </Link>
-        <Link to="/careers" className="text-white/80 hover:text-leaf-400">
-          Careers
-        </Link>
-        <button
-          onClick={() => scrollTo("technology")}
-          className="text-white/80 hover:text-leaf-400"
-        >
-          Technology
-        </button>
-        <button
-          onClick={() => scrollTo("contact")}
-          className="text-white/80 hover:text-leaf-400"
-        >
-          Contact
-        </button>
-        <Link to="/fellowships" className="text-white/80 hover:text-leaf-400">
-          Nasken AI Health Fellowships
-        </Link>
-      </nav>
-
-      {/* Hero content */}
-      <div className="relative z-10 text-center max-w-4xl mx-auto px-4">
-        <h1 className="text-5xl md:text-6xl font-bold mb-6">Nasken Health</h1>
-        <p className="text-xl md:text-2xl text-white/85 mb-8">
-          Advancing digital health with privacy-first clinical AI.
-        </p>
-
-        <div className="flex items-center justify-center gap-3">
-          <Link
-            to="/careers"
-            className="rounded-lg px-5 py-3 font-medium text-white shadow-soft"
-            style={{ background: "var(--btn)" }}
-          >
-            Get early access
-          </Link>
-
-          <a
-            href="#technology"
-            className="rounded-lg px-5 py-3 font-medium border border-white/30 text-white hover:bg-white/10"
-          >
-            Request Demo
-          </a>
+    <section aria-labelledby="hero-heading" className="bg-white border-b border-line">
+      <div className="section grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
+        <div>
+          <h1 id="hero-heading" className="max-w-[20ch] sm:text-[2.75rem]">
+            Healthcare technology consulting for digital health teams.
+          </h1>
+          <p className="lead mt-4 text-lg">
+            Technical assessments, healthcare data and FHIR engineering, and clinical AI
+            evaluation. We work remotely with healthcare teams worldwide.
+          </p>
+          <div className="mt-7">
+            <a href={BOOKING_URL} {...external} className="btn-primary">
+              Book a 30-minute call
+            </a>
+          </div>
         </div>
-      </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
-        <div className="w-6 h-10 border-2 border-leaf-400 rounded-full flex justify-center">
-          <div className="w-1 h-3 bg-leaf-400 rounded-full mt-2 animate-pulse" />
+        {/* Summary of the three services, linking to the Services section */}
+        <div className="hidden lg:block rounded-lg border border-line bg-paper p-6">
+          <p className="eyebrow">Services</p>
+          <ul className="mt-3 divide-y divide-line">
+            {SERVICES.map(({ Icon, title }) => (
+              <li key={title}>
+                <SectionLink
+                  id="services"
+                  className="group flex items-center gap-3 py-3 text-ink hover:text-accent"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-accent-tint">
+                    <Icon
+                      className="h-5 w-5 text-accent"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <span className="flex-1 font-medium">{title}</span>
+                  <ArrowRight
+                    className="h-4 w-4 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+                    aria-hidden="true"
+                  />
+                </SectionLink>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
   );
-};
-
-export default Hero;
+}

@@ -2,40 +2,111 @@
 @tailwind components;
 @tailwind utilities;
 
-/* subtle green lighting */
-:root {
-  --hero:
-    radial-gradient(900px 500px at 15% 10%, rgba(16, 185, 129, 0.18), transparent 60%),
-    radial-gradient(700px 420px at 85% 15%, rgba(5, 150, 105, 0.16), transparent 60%),
-    linear-gradient(135deg, #0a0e17 0%, #0f1824 60%, #0a0e17 100%);
-  --btn: linear-gradient(to right, #3cb371, #2e8b57);
-  --card: rgba(255, 255, 255, 0.05);
-}
-html,
-body,
-#root {
-  height: 100%;
-}
-.section {
-  @apply max-w-6xl mx-auto px-4;
-}
-.h1 {
-  @apply text-4xl md:text-5xl font-bold tracking-tight;
-} /* toned down */
-.h2 {
-  @apply text-3xl md:text-4xl font-semibold tracking-tight;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-ink antialiased;
+    font-family:
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Roboto,
+      "Helvetica Neue",
+      Arial,
+      "Noto Sans",
+      sans-serif;
+    font-size: 1rem; /* 16px */
+    line-height: 1.6;
+  }
+  /* Heading scale: 40 / 28 / 20 px on desktop. */
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold tracking-tight text-ink;
+    line-height: 1.2;
+  }
+  h1 {
+    @apply text-[2rem] sm:text-[2.5rem];
+  }
+  h2 {
+    @apply text-[1.5rem] sm:text-[1.75rem];
+  }
+  h3 {
+    @apply text-[1.125rem] sm:text-[1.25rem];
+  }
+
+  /* Sections reached by in-page links clear the sticky header. */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+
+  /* Visible keyboard focus everywhere. */
+  :focus-visible {
+    outline: 3px solid theme("colors.accent.DEFAULT");
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
 }
 
-/* Respect an explicit OS-level request for reduced motion. Covers the
-   Tailwind animate-* utilities and any transition, without removing
-   focus/visibility behaviour. */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+@layer components {
+  .section {
+    @apply max-w-content mx-auto px-4 sm:px-6;
+  }
+  .section-y {
+    @apply py-12 sm:py-16;
+  }
+  .lead {
+    @apply text-ink-muted max-w-prose;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 font-medium
+      transition-colors text-base leading-tight;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-white hover:bg-accent-dark;
+  }
+  .btn-secondary {
+    @apply btn border border-ink/25 bg-white text-ink hover:border-ink/60;
+  }
+  .btn-sm {
+    @apply px-4 py-2;
+  }
+
+  .link {
+    @apply text-accent underline underline-offset-4 decoration-accent/40 hover:decoration-accent;
+  }
+
+  .card {
+    @apply rounded-lg border border-line bg-white p-6 transition-colors hover:border-ink/30;
+  }
+  .eyebrow {
+    @apply text-sm font-semibold uppercase tracking-wider text-accent;
+  }
+
+  /* Legal pages: restyled through one wrapper; their wording is unchanged. */
+  .legal {
+    @apply max-w-prose;
+  }
+  .legal h1 {
+    @apply mb-2;
+  }
+  .legal h2 {
+    @apply text-[1.25rem] sm:text-[1.375rem] mt-8 mb-2;
+  }
+  .legal p,
+  .legal ul {
+    @apply text-ink-muted mb-4;
+  }
+  .legal ul {
+    @apply list-disc pl-5 space-y-2;
+  }
+  .legal a {
+    @apply link;
+  }
+  .legal strong {
+    @apply text-ink;
   }
 }

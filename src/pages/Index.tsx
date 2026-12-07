@@ -1,29 +1,34 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import Seo from "@/components/Seo";
 import Hero from "@/components/Hero";
+import Services from "@/components/Services";
+import Work from "@/components/Work";
 import About from "@/components/About";
-import PostDischargeEvidence from "@/components/PostDischargeEvidence";
-import Research from "@/components/Research";
-import Media from "@/components/Media";
-import Technology from "@/components/Technology";
 import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import Newsletter from "@/components/NewsLetter";
-import Traction from "@/components/Traction";
 
-const Index = () => {
+export default function Index() {
+  const { hash } = useLocation();
+
+  // Links such as "/#services" from other pages arrive before the section exists;
+  // scroll once the page has rendered.
+  useEffect(() => {
+    if (!hash) return;
+    document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" });
+  }, [hash]);
+
   return (
-    <div className="min-h-screen">
+    <>
+      <Seo
+        path="/"
+        title="Nasken Health — Healthcare technology consulting"
+        description="Nasken Health is the healthcare practice of Nasken Inc., Boston: technical assessments for digital health teams, healthcare data and FHIR engineering, and clinical AI evaluation."
+      />
       <Hero />
+      <Services />
+      <Work />
       <About />
-      <PostDischargeEvidence />
-      <Research />
-      <Media />
-      <Traction />
-      <Technology />
       <Contact />
-      <Newsletter />
-      <Footer navVariant="scroll" />
-    </div>
+    </>
   );
-};
-
-export default Index;
+}

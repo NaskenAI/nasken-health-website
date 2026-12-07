@@ -1,141 +1,38 @@
-import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import Seo from "@/components/Seo";
-
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import Layout from "@/components/Layout";
 import Index from "./pages/Index";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import Privacy from "./pages/Privacy";
+import Terms from "./pages/Terms";
+import NotFound from "./pages/NotFound";
 
-// Split the secondary routes out of the entry chunk; Index stays eager
-// because it is the landing page.
-const NotFound = lazy(() => import("./pages/NotFound"));
-const Fellowships = lazy(() => import("./pages/Fellowships"));
-const Privacy = lazy(() => import("./pages/Privacy"));
-const Terms = lazy(() => import("./pages/Terms"));
-const Team = lazy(() => import("./pages/Team"));
-const Careers = lazy(() => import("./pages/Careers"));
-const NvidiaInception = lazy(() => import("./pages/News-NvidiaInception"));
-
-const queryClient = new QueryClient();
-
-export const AppRoutes = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider delayDuration={80}>
-      <Toaster />
-      <Sonner />
-      <Suspense fallback={null}>
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <>
-                <Seo
-                  title="Nasken Health — AI-Powered Clinical Insights"
-                  description="Nasken Health builds AI-assisted remote patient monitoring, post-discharge risk identification, and health data interoperability for small and rural clinics."
-                  path="/"
-                />
-                <Index />
-              </>
-            }
-          />
-          <Route
-            path="/team"
-            element={
-              <>
-                <Seo
-                  title="Our Team — Nasken Health"
-                  description="Meet the Nasken Health team: Founder & CEO Sandesh GV, Uriah Thornes on engineering, and Yijia Xu, advisor on research and data."
-                  path="/team"
-                />
-                <Team />
-              </>
-            }
-          />
-          <Route
-            path="/careers"
-            element={
-              <>
-                <Seo
-                  title="Careers — Nasken Health"
-                  description="Nasken Health has no current openings. Share your LinkedIn profile and we will reach out if there is a fit."
-                  path="/careers"
-                />
-                <Careers />
-              </>
-            }
-          />
-          <Route
-            path="/fellowships"
-            element={
-              <>
-                <Seo
-                  title="Fellowship — Nasken Health"
-                  description="Fellowship opportunity for psychology students interested in digital mental health research. Join Nasken Health's pilot study exploring AI-assisted therapy engagement."
-                  path="/fellowships"
-                />
-                <Fellowships />
-              </>
-            }
-          />
-          <Route
-            path="/news/nvidia-inception"
-            element={
-              <>
-                <Seo
-                  title="Nasken Health Joins NVIDIA Inception Program"
-                  description="Nasken Health has joined the NVIDIA Inception Program, NVIDIA's global startup program supporting AI innovators."
-                  path="/news/nvidia-inception"
-                />
-                <NvidiaInception />
-              </>
-            }
-          />
-          <Route
-            path="/privacy"
-            element={
-              <>
-                <Seo
-                  title="Privacy Policy — Nasken Health"
-                  description="How Nasken Health collects, uses, shares and retains personal information, the legal bases we rely on, and how to exercise your rights."
-                  path="/privacy"
-                />
-                <Privacy />
-              </>
-            }
-          />
-          <Route
-            path="/terms"
-            element={
-              <>
-                <Seo
-                  title="Terms of Service — Nasken Health"
-                  description="Terms of Service for naskenhealth.com, covering user obligations, intellectual property, third-party links, disclaimer of liability and applicable law."
-                  path="/terms"
-                />
-                <Terms />
-              </>
-            }
-          />
-          <Route
-            path="*"
-            element={
-              <>
-                <Seo
-                  title="Page Not Found — Nasken Health"
-                  description="The page you are looking for does not exist."
-                  noindex
-                />
-                <NotFound />
-              </>
-            }
-          />
-        </Routes>
-      </Suspense>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+/**
+ * Route table, shared by the browser (App) and the build-time prerender
+ * (src/entry-server.tsx). Keep scripts/prerender.mjs and vercel.json in sync.
+ * Redirects for removed pages also live in vercel.json (server side, 308).
+ */
+export function AppRoutes() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<Index />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/privacy" element={<Privacy />} />
+        <Route path="/terms" element={<Terms />} />
+        <Route path="/team" element={<Navigate to="/about" replace />} />
+        <Route path="/careers" element={<Navigate to="/about" replace />} />
+        <Route
+          path="/news/nvidia-inception"
+          element={<Navigate to="/about" replace />}
+        />
+        <Route path="/fellowships" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
+  );
+}
 
 const App = () => (
   <BrowserRouter>

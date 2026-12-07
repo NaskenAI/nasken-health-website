@@ -18,36 +18,28 @@ const dist = path.join(root, "dist");
 
 const { render } = await import(path.join(root, "dist-ssr/entry-server.js"));
 
-// Kept in sync with the route table in src/App.tsx. The catch-all 404 is
-// deliberately not prerendered: it must stay a soft 404 handled at runtime.
-const routes = [
-  "/",
-  "/team",
-  "/careers",
-  "/fellowships",
-  "/news/nvidia-inception",
-  "/privacy",
-  "/terms",
-];
+// Kept in sync with the route table in src/App.tsx. Each route is written to
+// dist/<route>/index.html. The 404 page is rendered once more to dist/404.html,
+// which Vercel serves with HTTP 404 for any URL that matches no file.
+const routes = ["/", "/about", "/contact", "/privacy", "/terms"];
+const notFoundRoute = "/__not-found__";
 
 const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+
+// Route-level tags replace the index.html defaults: drop the <title> and every
+// tag marked data-rh="true" (the set Seo.tsx manages), then add the route's own.
+const withHead = (page, head) =>
+  page
+    .replace(/\n\s*<title>[\s\S]*?<\/title>/, "")
+    .replace(/\n\s*<(?:meta|link)\b[^>]*\bdata-rh="true"[^>]*>/g, "")
+    .replace("</head>", `  ${head}\n  </head>`);
 
 for (const route of routes) {
   const { html, head } = await render(route);
 
   let page = template.replace('<div id="root"></div>', `<div id="root">${html}</div>`);
 
-  // Route-level tags win over the index.html defaults, so drop the defaults
-  // that Helmet is about to re-emit for this route.
-  page = page
-    .replace(/\n\s*<title>[\s\S]*?<\/title>/, "")
-    .replace(/\n\s*<meta\s+name="description"[\s\S]*?\/>/, "")
-    .replace(/\n\s*<meta\s+property="og:title"[\s\S]*?\/>/, "")
-    .replace(/\n\s*<meta\s+property="og:description"[\s\S]*?\/>/, "")
-    .replace(/\n\s*<meta\s+property="og:url"[\s\S]*?\/>/, "")
-    .replace(/\n\s*<meta\s+name="twitter:title"[\s\S]*?\/>/, "")
-    .replace(/\n\s*<meta\s+name="twitter:description"[\s\S]*?\/>/, "")
-    .replace("</head>", `  ${head}\n  </head>`);
+  page = withHead(page, head);
 
   const outDir = route === "/" ? dist : path.join(dist, route);
   fs.mkdirSync(outDir, { recursive: true });
@@ -57,5 +49,15 @@ for (const route of routes) {
   );
 }
 
+{
+  const { html, head } = await render(notFoundRoute);
+  const page = withHead(
+    template.replace('<div id="root"></div>', `<div id="root">${html}</div>`),
+    head
+  );
+  fs.writeFileSync(path.join(dist, "404.html"), page);
+  console.log(`  prerendered ${"(404)".padEnd(26)} -> dist/404.html`);
+}
+
 fs.rmSync(path.join(root, "dist-ssr"), { recursive: true, force: true });
-console.log(`prerendered ${routes.length} routes`);
+console.log(`prerendered ${routes.length} routes and the 404 page`);

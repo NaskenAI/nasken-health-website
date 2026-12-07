@@ -1,55 +1,21 @@
 import { Link } from "react-router-dom";
-import healthcareTeam from "@/assets/healthcare-team.jpg";
-import { NASKEN_URL, external } from "@/lib/links";
 
-const About = () => {
+// Home-page summary; the full founder text is on /about.
+export default function About() {
   return (
-    <section id="about" className="py-20 bg-ink-900 text-white">
-      <div className="section grid lg:grid-cols-2 gap-12 items-center">
-        {/* Text */}
-        <div>
-          <h2 className="text-4xl font-semibold text-white mb-4">About Nasken Health</h2>
-
-          <div className="space-y-6 text-white/80">
-            <p>
-              Nasken Health is the healthcare practice of Nasken Inc., founded by Sandesh GV in
-              2025. We work with teams building digital health products on technical
-              assessments, healthcare data engineering and the evaluation of clinical AI.
-            </p>
-            <p>
-              For work outside healthcare, see{" "}
-              <a
-                href={NASKEN_URL}
-                {...external}
-                className="text-leaf-400 hover:text-leaf-300 underline underline-offset-4"
-              >
-                nasken.ai
-              </a>
-              .
-            </p>
-            <p>
-              <Link
-                to="/about"
-                className="text-leaf-400 hover:text-leaf-300 underline underline-offset-4"
-              >
-                About the founder
-              </Link>
-            </p>
-          </div>
-        </div>
-
-        {/* Image (decorative; replaced in the layout pass) */}
-        <div className="relative">
-          <img
-            src={healthcareTeam}
-            alt=""
-            className="rounded-xl w-full border border-white/10 shadow-soft"
-          />
-          <div className="absolute inset-0 rounded-xl bg-leaf-500/10"></div>
-        </div>
+    <section id="about" aria-labelledby="about-heading" className="section-y border-t border-line">
+      <div className="section">
+        <h2 id="about-heading">About</h2>
+        <p className="lead mt-4">
+          Nasken Health was founded in 2025 by Sandesh GV, who has worked as a software engineer
+          for more than 13 years, at Bosch, Oracle and Meta. He is based in Boston.
+        </p>
+        <p className="mt-4">
+          <Link to="/about" className="link font-medium">
+            More about Sandesh GV
+          </Link>
+        </p>
       </div>
     </section>
   );
-};
-
-export default About;
+}

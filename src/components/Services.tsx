@@ -19,46 +19,31 @@ const services = [
   },
 ];
 
-const Services = () => {
+export default function Services() {
   return (
-    <section id="services" className="py-20 bg-ink-900 text-white">
-      <div className="text-center mb-12 px-4">
-        <h2 className="text-4xl font-semibold text-white mb-4">Services</h2>
-        <p className="text-lg text-white/80 max-w-3xl mx-auto">
-          Consulting for teams building digital health products.
-        </p>
-      </div>
+    <section id="services" aria-labelledby="services-heading" className="section-y">
+      <div className="section">
+        <h2 id="services-heading">Services</h2>
+        <p className="lead mt-3">Consulting for teams building digital health products.</p>
 
-      <div className="section grid md:grid-cols-3 gap-8">
-        {services.map(({ Icon, title, text }) => (
-          <div
-            key={title}
-            className="rounded-xl border border-white/10 p-8 flex flex-col hover:shadow-soft transition"
-            style={{ background: "var(--card)" }}
-          >
-            <Icon className="w-7 h-7 text-leaf-400 mb-4" aria-hidden="true" />
-            <h3 className="font-semibold text-lg mb-3">{title}</h3>
-            <p className="text-sm text-white/70 leading-relaxed mb-6 flex-1">{text}</p>
-            <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-              <a
-                href={BOOKING_URL}
-                {...external}
-                className="font-medium text-leaf-400 hover:text-leaf-300 underline underline-offset-4"
-              >
-                Book a call
-              </a>
-              <a
-                href={CONTACT_MAILTO}
-                className="text-white/80 hover:text-white underline underline-offset-4"
-              >
-                Email us
-              </a>
-            </div>
-          </div>
-        ))}
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {services.map(({ Icon, title, text }) => (
+            <article key={title} className="card flex flex-col">
+              <Icon className="h-7 w-7 text-accent" strokeWidth={1.75} aria-hidden="true" />
+              <h3 className="mt-4">{title}</h3>
+              <p className="mt-3 flex-1 text-ink-muted">{text}</p>
+              <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+                <a href={BOOKING_URL} {...external} className="link font-medium">
+                  Book a call
+                </a>
+                <a href={CONTACT_MAILTO} className="link">
+                  Email us
+                </a>
+              </p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
-};
-
-export default Services;
+}

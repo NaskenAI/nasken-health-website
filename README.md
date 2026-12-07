@@ -13,8 +13,10 @@ Source for [naskenhealth.com](https://www.naskenhealth.com), the website of **Na
 ## Editing
 
 - Links, the contact email, the address and the Calendly URL are defined once in `src/lib/links.ts`. Keep `utm_source=naskenhealth` on the Calendly URL.
-- Home-page sections live in `src/components/`, pages in `src/pages/`, and routes and redirects in `src/App.tsx` and `vercel.json`.
-- Page-level meta tags are in `index.html` and each page's `<Helmet>` block. Update `public/sitemap.xml` when adding or removing a page.
+- Home-page sections live in `src/components/`, pages in `src/pages/`. `Layout.tsx` wraps every page with the header and footer.
+- Routes and redirects are in `src/App.tsx` and, for the server, `vercel.json`. `vercel.json` lists the app's routes explicitly so unknown URLs return HTTP 404 (rendered by the app's 404 page); add new routes to both files.
+- Colours and type are set in `tailwind.config.ts` and `src/index.css`.
+- Each page sets its title, description, canonical URL and Open Graph tags with `<Seo>` (`src/components/Seo.tsx`). `index.html` holds the defaults for crawlers that don't run JavaScript. Update `public/sitemap.xml` when adding or removing a page.
 
 ## Development
 
@@ -27,4 +29,4 @@ npm run build   # production build in dist/
 npm run lint
 ```
 
-Built with Vite, React, TypeScript and Tailwind CSS. Deployed on Vercel.
+Built with Vite, React, TypeScript and Tailwind CSS, using the system font stack and Lucide icons (ISC licence). Deployed on Vercel.

@@ -1,112 +1,29 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-
+import Layout from "@/components/Layout";
 import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
+import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
-import About from "./pages/About";
-import Careers from "./pages/Careers";
+import NotFound from "./pages/NotFound";
 
-const queryClient = new QueryClient();
-
-function Canonical({ path }: { path: string }) {
-  const base = "https://www.naskenhealth.com";
-  return (
-    <Helmet>
-      <link rel="canonical" href={`${base}${path}`} />
-    </Helmet>
-  );
-}
-
+// Redirects for removed pages also live in vercel.json (server side, 308).
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider delayDuration={80}>
-      <Toaster />
-      <Sonner />
-      <Router>
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <>
-                <Helmet><title>Nasken Health — Healthcare technology consulting</title></Helmet>
-                <Canonical path="/" />
-                <Index />
-              </>
-            }
-          />
-          <Route path="/fellowships" element={<Navigate to="/" replace />} />
-          <Route
-            path="/contact"
-            element={
-              <>
-                <Helmet><title>Contact — Nasken Health</title></Helmet>
-                <Canonical path="/contact" />
-                <Contact />
-              </>
-            }
-          />
-          <Route
-            path="/privacy"
-            element={
-              <>
-                <Helmet><title>Privacy — Nasken Health</title></Helmet>
-                <Canonical path="/privacy" />
-                <Privacy />
-              </>
-            }
-          />
-          <Route
-            path="/terms"
-            element={
-              <>
-                <Helmet><title>Terms — Nasken Health</title></Helmet>
-                <Canonical path="/terms" />
-                <Terms />
-              </>
-            }
-          />
-          <Route
-            path="/about"
-            element={
-              <>
-                <Helmet><title>About — Nasken Health</title></Helmet>
-                <Canonical path="/about" />
-                <About />
-              </>
-            }
-          />
-          <Route path="/team" element={<Navigate to="/about" replace />} />
-          <Route
-            path="/careers"
-            element={
-              <>
-                <Helmet><title>Careers — Nasken Health</title></Helmet>
-                <Canonical path="/careers" />
-                <Careers />
-              </>
-            }
-          />
-          <Route
-            path="*"
-            element={
-              <>
-                <Helmet><title>Not Found — Nasken Health</title></Helmet>
-                <Canonical path="/" />
-                <NotFound />
-              </>
-            }
-          />
-        </Routes>
-      </Router>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <Router>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<Index />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/privacy" element={<Privacy />} />
+        <Route path="/terms" element={<Terms />} />
+        <Route path="/team" element={<Navigate to="/about" replace />} />
+        <Route path="/careers" element={<Navigate to="/about" replace />} />
+        <Route path="/fellowships" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
+  </Router>
 );
 
 export default App;

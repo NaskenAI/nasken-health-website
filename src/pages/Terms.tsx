@@ -1,38 +1,35 @@
-import { Helmet } from "react-helmet-async";
-import Footer from "@/components/Footer";
+import Seo from "@/components/Seo";
 
 const Terms = () => {
   return (
-    <main className="bg-white">
-      <Helmet>
-        <title>Terms of Service — Nasken Health</title>
-        <meta
-          name="description"
-          content="Review the Terms of Service for Nasken Health. Learn about user responsibilities, intellectual property, disclaimers, and applicable law for use of our website."
-        />
-        <link rel="canonical" href="https://www.naskenhealth.com/terms" />
-      </Helmet>
+    <>
+      <Seo
+        path="/terms"
+        title="Terms of Service — Nasken Health"
+        description="Review the Terms of Service for Nasken Health. Learn about user responsibilities, intellectual property, disclaimers, and applicable law for use of our website."
+      />
 
-      <section className="max-w-3xl mx-auto px-4 py-16">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-slate-900 mb-4">
+      <section className="section section-y">
+        <div className="legal">
+        <h1>
           Terms of Service
         </h1>
 
-        <p className="text-slate-700 mb-6">
+        <p>
           NASKEN INC. (“Nasken Health”), responsible for this website,
           informs all users of the terms and conditions applicable when
           accessing and using this website.
         </p>
 
-        <p className="text-slate-700 mb-6">
+        <p>
           By accessing this website, you are considered a user and agree to comply
           with the terms outlined here as well as any applicable laws and regulations.
           Nasken Inc. reserves the right to modify any content or terms at any time
           without prior notice. The latest version will always be available on this page.
         </p>
 
-        <h2 className="text-2xl font-semibold mt-10 mb-3">Identification Data</h2>
-        <ul className="list-disc pl-5 space-y-2 text-slate-700 mb-6">
+        <h2>Identification Data</h2>
+        <ul>
           <li><strong>Domain name:</strong> https://www.naskenhealth.com</li>
           <li><strong>Trade name:</strong> Nasken Health</li>
           <li><strong>Corporate name:</strong> Nasken Inc.</li>
@@ -40,16 +37,16 @@ const Terms = () => {
           <li><strong>Registered office:</strong> 867 Boylston Street, 5th Floor, Boston, MA 02116, USA</li>
           <li>
             <strong>Email:</strong>{" "}
-            <a href="mailto:info@nasken.ai" className="text-sky-700">
+            <a href="mailto:info@nasken.ai">
               info@nasken.ai
             </a>
           </li>
         </ul>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-3">
+        <h2>
           Intellectual and Industrial Property Rights
         </h2>
-        <p className="text-slate-700 mb-6">
+        <p>
           The website and its contents, including text, graphics, trademarks, logos,
           and source code, are the property of Nasken Inc. or licensed third parties.
           They are protected by U.S. and international intellectual property laws.
@@ -57,32 +54,32 @@ const Terms = () => {
           content without prior written authorization is strictly prohibited.
         </p>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-3">Disclaimer of Liability</h2>
-        <p className="text-slate-700 mb-6">
+        <h2>Disclaimer of Liability</h2>
+        <p>
           Nasken Inc. is not responsible for any improper or unlawful use of the
           website or its contents. The company assumes no responsibility for
           technical issues or service interruptions beyond its control, nor for
           damages that may arise from the use of external links or third-party sites.
         </p>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-3">User Obligations</h2>
-        <p className="text-slate-700 mb-6">
+        <h2>User Obligations</h2>
+        <p>
           Users agree to use this website lawfully, avoiding activities that may
           harm Nasken Inc., other users, or the website infrastructure.
           Uploading malicious code, spam, or false information is prohibited.
         </p>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-3">Third-Party Links</h2>
-        <p className="text-slate-700 mb-6">
+        <h2>Third-Party Links</h2>
+        <p>
           This website may contain links to external resources.
           Nasken Inc. is not responsible for the accuracy, availability, or content
           of third-party websites. Use of external links is at the user’s own risk.
         </p>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-3">Privacy and Cookies</h2>
-        <p className="text-slate-700 mb-6">
+        <h2>Privacy and Cookies</h2>
+        <p>
           Use of this website is also subject to our{" "}
-          <a href="/privacy" className="text-sky-700 underline">
+          <a href="/privacy">
             Privacy Policy
           </a>{" "}
           and{" "}
@@ -97,31 +94,31 @@ const Terms = () => {
           Revisit consent
         </button>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-3">Limitation of Liability</h2>
-        <p className="text-slate-700 mb-6">
+        <h2>Limitation of Liability</h2>
+        <p>
           Nasken Inc. will not be liable for indirect, incidental, or consequential
           damages arising from use or inability to use this website, even if advised
           of the possibility of such damages. Content is provided “as is” without warranty.
         </p>
 
-        <h2 className="text-2xl font-semibold mt-8 mb-3">Applicable Law and Jurisdiction</h2>
-        <p className="text-slate-700 mb-6">
+        <h2>Applicable Law and Jurisdiction</h2>
+        <p>
           These Terms are governed by and construed in accordance with the laws of
           the Commonwealth of Massachusetts, United States. Users agree that any disputes
           arising from or related to this website shall be subject to the exclusive
           jurisdiction of the courts located in Boston, MA.
         </p>
 
-        <p className="text-slate-700 mt-10">
+        <p>
           For questions about these Terms, contact{" "}
-          <a href="mailto:info@nasken.ai" className="text-sky-700">
+          <a href="mailto:info@nasken.ai">
             info@nasken.ai
           </a>.
         </p>
+        </div>
       </section>
 
-      <Footer />
-    </main>
+    </>
   );
 };
 

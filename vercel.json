@@ -1,8 +1,10 @@
 {
   "routes": [
     { "src": "/team/?", "status": 308, "headers": { "Location": "/about" } },
+    { "src": "/careers/?", "status": 308, "headers": { "Location": "/about" } },
     { "src": "/fellowships/?", "status": 308, "headers": { "Location": "/" } },
     { "handle": "filesystem" },
-    { "src": "/.*", "dest": "/index.html" }
+    { "src": "/(about|contact|privacy|terms)/?", "dest": "/index.html" },
+    { "src": "/.*", "status": 404, "dest": "/index.html" }
   ]
 }

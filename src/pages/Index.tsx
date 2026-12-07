@@ -1,15 +1,14 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import Seo from "@/components/Seo";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
-import About from "@/components/About";
 import Work from "@/components/Work";
 import InDevelopment from "@/components/InDevelopment";
+import About from "@/components/About";
 import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
 
-const Index = () => {
+export default function Index() {
   const { hash } = useLocation();
 
   // Links such as "/#services" from other pages arrive before the section exists;
@@ -20,22 +19,18 @@ const Index = () => {
   }, [hash]);
 
   return (
-    <div className="min-h-screen">
-      <Helmet>
-        <meta
-          name="description"
-          content="Nasken Health is the healthcare practice of Nasken Inc., Boston: technical assessments for digital health teams, healthcare data and FHIR engineering, and clinical AI evaluation."
-        />
-      </Helmet>
+    <>
+      <Seo
+        path="/"
+        title="Nasken Health — Healthcare technology consulting"
+        description="Nasken Health is the healthcare practice of Nasken Inc., Boston: technical assessments for digital health teams, healthcare data and FHIR engineering, and clinical AI evaluation."
+      />
       <Hero />
       <Services />
-      <About />
-      <InDevelopment />
       <Work />
+      <InDevelopment />
+      <About />
       <Contact />
-      <Footer />
-    </div>
+    </>
   );
-};
-
-export default Index;
+}
